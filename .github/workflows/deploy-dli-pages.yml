@@ -33,15 +33,13 @@ jobs:
 
       - name: Setup GitHub Packages auth
         run: |
-          echo "@iber-chambi:registry=https://npm.pkg.github.com" > DLI/.npmrc
-          echo "//npm.pkg.github.com/:_authToken=${{ secrets.GITHUBTOKEN }}" >> DLI/.npmrc
+          echo "@iber-chambi:registry=https://npm.pkg.github.com" > .npmrc
+          echo "//npm.pkg.github.com/:_authToken=${{ secrets.GITHUB_TOKEN }}" >> .npmrc
 
       - name: Install dependencies
-        working-directory: DLI
         run: bun install
 
       - name: Build
-        working-directory: DLI
         env:
           # configure-pages expone el base path del repo (ej: /tick-icons)
           BASE_URL: ${{ steps.pages.outputs.base_path }}/
@@ -50,7 +48,7 @@ jobs:
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: DLI/dist
+          path: dist
 
   deploy:
     environment:
