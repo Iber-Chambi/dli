@@ -1,0 +1,74 @@
+.category-filter {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.cat-pill {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 14px;
+  border: 1px solid var(--glass-border);
+  background: var(--glass-bg);
+  border-radius: 99px;
+  cursor: pointer;
+  font-family: var(--font-display);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--text-secondary);
+  white-space: nowrap;
+  transition:
+    background var(--duration-fast) var(--ease-glass),
+    border-color var(--duration-fast) var(--ease-glass),
+    color var(--duration-fast) var(--ease-glass),
+    transform var(--duration-fast) var(--ease-glass);
+}
+
+.cat-pill:hover {
+  color: var(--text-primary);
+  background: var(--glass-bg-hover);
+  border-color: var(--glass-border-hover);
+  transform: translateY(-1px);
+}
+
+.cat-pill.active {
+  color: var(--pill-color, var(--accent-primary));
+  background: color-mix(in srgb, var(--pill-color, var(--accent-primary)) 12%, transparent);
+  border-color: color-mix(in srgb, var(--pill-color, var(--accent-primary)) 40%, transparent);
+  box-shadow:
+    0 0 12px color-mix(in srgb, var(--pill-color, var(--accent-primary)) 20%, transparent),
+    var(--glass-shadow);
+}
+
+.cat-pill:active {
+  transform: translateY(0) scale(0.98);
+}
+
+.cat-count {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 400;
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: 99px;
+  padding: 1px 6px;
+  line-height: 1.5;
+  color: var(--text-muted);
+  min-width: 22px;
+  text-align: center;
+}
+
+.cat-pill.active .cat-count {
+  background: color-mix(in srgb, var(--pill-color, var(--accent-primary)) 18%, transparent);
+  border-color: color-mix(in srgb, var(--pill-color, var(--accent-primary)) 35%, transparent);
+  color: var(--pill-color, var(--accent-primary));
+}
+
+@media (max-width: 640px) {
+  .cat-pill {
+    padding: 5px 11px;
+    font-size: 0.72rem;
+  }
+}

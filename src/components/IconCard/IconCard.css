@@ -1,0 +1,146 @@
+.icon-card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.icon-card:active {
+  transform: translateY(1px) scale(0.992);
+}
+
+.icon-card-link {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  flex: 1;
+  min-height: 154px;
+  text-decoration: none;
+  color: inherit;
+  padding: 20px 16px 12px;
+  gap: 10px;
+  transition: background var(--duration-fast) var(--ease-glass);
+}
+
+.icon-card-link:focus-visible {
+  outline: none;
+  box-shadow: inset 0 0 0 2px var(--glass-border-accent);
+}
+
+.icon-preview {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 64px;
+  color: var(--text-secondary);
+  /* transition: color var(--duration-normal) var(--ease-glass),
+              transform var(--duration-normal) var(--ease-glass); */
+  transform: scale(1.5);
+}
+
+.icon-card:hover .icon-preview {
+  color: var(--accent-primary);
+  transform: scale(1.6);
+}
+
+.icon-card:active .icon-preview {
+  transform: scale(1.55);
+}
+
+.icon-missing {
+  font-size: 1.5rem;
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+}
+
+.icon-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  align-items: center;
+  text-align: center;
+}
+
+.icon-name {
+  font-family: var(--font-display);
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+}
+
+.icon-category-badge {
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  font-weight: 400;
+  color: var(--badge-color, var(--accent-primary));
+  background: color-mix(in srgb, var(--badge-color, var(--accent-primary)) 12%, transparent);
+  border: 1px solid color-mix(in srgb, var(--badge-color, var(--accent-primary)) 30%, transparent);
+  border-radius: 99px;
+  padding: 2px 8px;
+  line-height: 1.6;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.icon-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 8px 12px 10px;
+  border-top: 1px solid var(--glass-border);
+  background: rgba(0,0,0,0.15);
+}
+
+@media (max-width: 640px) {
+  .icon-card-link {
+    min-height: 136px;
+    padding: 16px 12px 10px;
+  }
+}
+
+.icon-footer .code-tag {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-size: 0.66rem;
+}
+
+.copy-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--glass-border);
+  background: var(--glass-bg);
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition:
+    background var(--duration-fast) var(--ease-glass),
+    border-color var(--duration-fast) var(--ease-glass),
+    color var(--duration-fast) var(--ease-glass),
+    transform var(--duration-fast) var(--ease-glass);
+  flex-shrink: 0;
+}
+
+.copy-btn:hover {
+  background: var(--glass-bg-hover);
+  border-color: var(--glass-border-hover);
+  color: var(--text-primary);
+}
+
+.copy-btn.copied {
+  background: rgba(52, 211, 153, 0.12);
+  border-color: rgba(52, 211, 153, 0.4);
+  color: #34d399;
+  transform: scale(0.9);
+}
